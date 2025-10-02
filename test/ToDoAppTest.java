@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 
 
-public class ToDoAppTest {
+public cToDoAppTest {
 
     @BeforeEach
     public void setup() {
