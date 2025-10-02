@@ -4,9 +4,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 
 
-import ToDoApp.ToDoApp;
-import ToDoApp.User;
-
 
 public class ToDoAppTest {
 
@@ -57,12 +54,11 @@ public class ToDoAppTest {
 
     @Test
     public void testViewTasks() {
-        // Arrange
+
         ToDoApp.loggedInUser = new User("test", "pass123");
         ToDoApp.loggedInUser.tasks.add("Task 1");
         ToDoApp.loggedInUser.tasks.add("Task 2");
 
-        // Act & Assert
         assertEquals(2, ToDoApp.loggedInUser.tasks.size());
         assertEquals("Task 1", ToDoApp.loggedInUser.tasks.get(0));
         assertEquals("Task 2", ToDoApp.loggedInUser.tasks.get(1));

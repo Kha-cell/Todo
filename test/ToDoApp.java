@@ -24,35 +24,55 @@ public class ToDoApp {
     private static Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
-        // Sample user
-        users.put("khalid", new User("khalid", "1111"));
-
         System.out.println("ToDo Application");
         loginMenu();
     }
-
     private static void loginMenu() {
         while (true) {
-            System.out.println("\n1. Login");
-            System.out.println("2. Exit");
+            System.out.println("\n1. Register");
+            System.out.println("2. Login");
+            System.out.println("3. Exit");
             System.out.print("Choose: ");
             int choice = scanner.nextInt();
             scanner.nextLine(); // consume newline
 
             switch (choice) {
                 case 1:
+                    register();
+                    break;
+                case 2:
                     login();
                     if (loggedInUser != null) {
                         mainMenu();
                     }
                     break;
-                case 2:
+                case 3:
                     System.out.println("Exiting.");
                     return;
                 default:
                     System.out.println("Invalid choice.");
             }
         }
+    }
+
+
+
+    private static void register() {
+        System.out.println("create  a username: ");
+        String username = scanner.nextLine();
+
+        if (users.containsKey(username)) {
+            System.out.println("username already chosen by another users");
+        }
+
+        System.out.println("Create a password:");
+        String password = scanner.nextLine();
+
+        users.put(username, new User(username , password));
+        System.out.println("Account created Successfully. proceed to login phase if u wish ");
+
+
+
     }
 
     private static void login() {
@@ -63,7 +83,8 @@ public class ToDoApp {
 
         if (users.containsKey(username) && users.get(username).password.equals(password)) {
             loggedInUser = users.get(username);
-            System.out.println("Logged in as " + username);
+            System.out.println("Logged in as " + username );
+            System.out.println("Hello" + "  " + username);
         } else {
             System.out.println("Invalid credentials.");
         }
