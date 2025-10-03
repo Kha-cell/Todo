@@ -34,7 +34,7 @@ public class ToDoApp {
             System.out.println("3. Exit");
             System.out.print("Choose: ");
             int choice = scanner.nextInt();
-            scanner.nextLine(); // consume newline
+            scanner.nextLine(); 
 
             switch (choice) {
                 case 1:
@@ -98,7 +98,7 @@ public class ToDoApp {
             System.out.println("4. Logout");
             System.out.print("Choose: ");
             int choice = scanner.nextInt();
-            scanner.nextLine(); // consume newline
+            scanner.nextLine(); 
 
             switch (choice) {
                 case 1:
@@ -138,7 +138,7 @@ public class ToDoApp {
         viewTasks();
         System.out.print("Enter task number to delete: ");
         int index = scanner.nextInt() - 1;
-        scanner.nextLine(); // consume newline
+        scanner.nextLine();
         if (index >= 0 && index < loggedInUser.tasks.size()) {
             loggedInUser.tasks.remove(index);
             System.out.println("Task deleted.");
