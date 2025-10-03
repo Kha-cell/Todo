@@ -110,6 +110,7 @@ public class ToDoApp {
                 case 3:
                     deleteTask();
                     break;
+                    
                 case 4:
                     logout();
                     return;
@@ -145,6 +146,7 @@ public class ToDoApp {
             System.out.println("Invalid task number.");
         }
     }
+
 
     private static void logout() {
         loggedInUser = null;

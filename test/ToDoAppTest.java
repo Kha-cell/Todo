@@ -2,62 +2,62 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 import static org.junit.jupiter.api.Assertions.*;
 
-
-
-
-public cToDoAppTest {
+public class ToDoAppTest {
 
     @BeforeEach
-    public void setup() {
+    public void setUp() {
         ToDoApp.users.clear();
         ToDoApp.loggedInUser = null;
     }
 
     @Test
     public void testLoginSuccess() {
-        // Arrange
-        ToDoApp.users.put("test", new User("test", "pass123"));
 
-        // Act
-        ToDoApp.loggedInUser = ToDoApp.users.get("test");
-        boolean isValidLogin = ToDoApp.users.containsKey("test") && ToDoApp.users.get("test").password.equals("pass123");
+        ToDoApp.users.put("khalid", new User("khalid", "adeoye"));
 
-        // Assert
+
+        ToDoApp.loggedInUser = ToDoApp.users.get("khalid");
+        boolean isValidLogin = ToDoApp.users.containsKey("khalid") &&
+                ToDoApp.users.get("test").password.equals("adeoye");
+
+
         assertTrue(isValidLogin);
         assertNotNull(ToDoApp.loggedInUser);
     }
 
     @Test
     public void testLoginFailure() {
-        // Arrange
-        ToDoApp.users.put("test", new User("test", "pass123"));
 
-        // Act
-        boolean isValidLogin = ToDoApp.users.containsKey("test") && ToDoApp.users.get("test").password.equals("wrongpass");
+        ToDoApp.users.put("khalid", new User("khalid", "adeoye"));
 
-        // Assert
+
+        boolean isValidLogin = ToDoApp.users.containsKey("khalid") &&
+                ToDoApp.users.get("khalid").password.equals("wrongpass");
+
+
         assertFalse(isValidLogin);
     }
 
     @Test
     public void testAddTask() {
-        // Arrange
-        ToDoApp.loggedInUser = new User("test", "pass123");
 
-        // Act
-        ToDoApp.loggedInUser.tasks.add("Buy milk");
+        ToDoApp.loggedInUser = new User("khalid", "adeoye");
 
-        // Assert
+
+        ToDoApp.loggedInUser.tasks.add("by  gram");
+
+
         assertEquals(1, ToDoApp.loggedInUser.tasks.size());
-        assertEquals("Buy milk", ToDoApp.loggedInUser.tasks.get(0));
+        assertEquals("Buy gram ", ToDoApp.loggedInUser.tasks.get(0));
     }
 
     @Test
     public void testViewTasks() {
 
-        ToDoApp.loggedInUser = new User("test", "pass123");
+        ToDoApp.loggedInUser = new User("khalid", "adeoye");
         ToDoApp.loggedInUser.tasks.add("Task 1");
         ToDoApp.loggedInUser.tasks.add("Task 2");
+
 
         assertEquals(2, ToDoApp.loggedInUser.tasks.size());
         assertEquals("Task 1", ToDoApp.loggedInUser.tasks.get(0));
@@ -66,28 +66,28 @@ public cToDoAppTest {
 
     @Test
     public void testDeleteTask() {
-        // Arrange
-        ToDoApp.loggedInUser = new User("test", "pass123");
+
+        ToDoApp.loggedInUser = new User("khalid", "adeoye");
         ToDoApp.loggedInUser.tasks.add("Task 1");
         ToDoApp.loggedInUser.tasks.add("Task 2");
 
-        // Act
+
         ToDoApp.loggedInUser.tasks.remove(0);
 
-        // Assert
+
         assertEquals(1, ToDoApp.loggedInUser.tasks.size());
         assertEquals("Task 2", ToDoApp.loggedInUser.tasks.get(0));
     }
 
     @Test
     public void testLogout() {
-        // Arrange
-        ToDoApp.loggedInUser = new User("test", "pass123");
 
-        // Act
+        ToDoApp.loggedInUser = new User("khalid", "adeoye");
+
+
         ToDoApp.loggedInUser = null;
 
-        // Assert
+
         assertNull(ToDoApp.loggedInUser);
     }
 }
